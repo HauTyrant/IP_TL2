@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Image Processing Web Tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h2>🖼️ Image Processing Web Tool</h2></header>
+
+  <main>
+    <section class="controls">
+      <h3>Chọn ảnh</h3>
+      <input type="file" id="upload" accept="image/*">
+      <br><br>
+
+      <h3>Smoothing</h3>
+      <label><input type="checkbox" id="meanCheck"> Mean Filter</label>
+      <div id="meanBox" class="param">
+        <label>k:</label>
+        <input type="range" id="meanK" min="1" max="11" step="2" value="3">
+        <span id="meanKVal">3</span>
+      </div>
+
+      <label><input type="checkbox" id="gaussCheck"> Gaussian Filter</label>
+      <div id="gaussBox" class="param">
+        <label>k:</label>
+        <input type="range" id="gaussK" min="1" max="11" step="2" value="5">
+        <span id="gaussKVal">5</span><br>
+        <label>σ:</label>
+        <input type="range" id="gaussSigma" min="0.1" max="5" step="0.1" value="1">
+        <span id="gaussSigmaVal">1.0</span>
+      </div>
+
+      <label><input type="checkbox" id="medianCheck"> Median Filter</label>
+      <div id="medianBox" class="param">
+        <label>k:</label>
+        <input type="range" id="medianK" min="1" max="9" step="2" value="3">
+        <span id="medianKVal">3</span>
+      </div>
+
+      <label><input type="checkbox" id="bilateralCheck"> Bilateral Filter</label>
+      <div id="bilateralBox" class="param">
+        <label>k:</label>
+        <input type="range" id="bilateralK" min="1" max="11" step="2" value="5">
+        <span id="bilateralKVal">5</span><br>
+        <label>σ_s:</label>
+        <input type="range" id="sigmaS" min="1" max="10" step="1" value="3">
+        <span id="sigmaSVal">3</span><br>
+        <label>σ_r:</label>
+        <input type="range" id="sigmaR" min="1" max="100" step="1" value="30">
+        <span id="sigmaRVal">30</span>
+      </div>
+
+      <h3>Edge Detection</h3>
+      <label><input type="checkbox" id="sobelCheck"> Sobel Filter</label>
+      <div id="sobelBox" class="param">
+        <label>Hướng:</label>
+        <select id="sobelDir"><option value="x">Gx</option><option value="y">Gy</option><option value="mag" selected>Magnitude</option></select>
+      </div>
+
+      <label><input type="checkbox" id="prewittCheck"> Prewitt Filter</label>
+      <div id="prewittBox" class="param">
+        <label>Hướng:</label>
+        <select id="prewittDir"><option value="x">Gx</option><option value="y">Gy</option><option value="mag" selected>Magnitude</option></select>
+      </div>
+
+      <label><input type="checkbox" id="lapCheck"> Laplacian Filter</label><br>
+
+      <label><input type="checkbox" id="cannyCheck"> Canny Edge Detector</label>
+      <div id="cannyBox" class="param">
+        <label>T:</label>
+        <input type="range" id="cannyT" min="0" max="255" step="1" value="80">
+        <span id="cannyTVal">80</span>
+      </div>
+
+      <h3>Sharpening</h3>
+      <label><input type="checkbox" id="unsharpCheck"> Unsharp Masking</label>
+      <div id="unsharpBox" class="param">
+        <label>σ:</label>
+        <input type="range" id="unsharpSigma" min="0.1" max="5" step="0.1" value="1">
+        <span id="unsharpSigmaVal">1.0</span><br>
+        <label>α:</label>
+        <input type="range" id="unsharpAlpha" min="0" max="3" step="0.1" value="1.0">
+        <span id="unsharpAlphaVal">1.0</span>
+      </div>
+
+      <label><input type="checkbox" id="lapsharpCheck"> Laplacian Sharpening</label>
+      <div id="lapsharpBox" class="param">
+        <label>λ:</label>
+        <input type="range" id="lapsharpLambda" min="-3" max="3" step="0.1" value="1">
+        <span id="lapsharpLambdaVal">1.0</span>
+      </div>
+
+      <button id="downloadPng">⬇️ Tải PNG</button>
+      <button id="downloadJpg">⬇️ Tải JPG</button>
+    </section>
+
+    <section class="canvas-area">
+      <div><h3>Ảnh gốc</h3><canvas id="canvasOriginal" class="zoomable"></canvas></div>
+      <div><h3>Ảnh sau xử lý</h3><canvas id="canvasProcessed" class="zoomable"></canvas></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal"><span id="closeModal" class="close">&times;</span><img id="modalImg"></div>
+  <script src="script.js"></script>
+</body>
+</html>

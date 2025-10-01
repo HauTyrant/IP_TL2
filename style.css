@@ -1,0 +1,49 @@
+/* Layout cơ bản */
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f7f8fb; color: #333; }
+header { background: #2d89ef; color: #fff; padding: 15px; text-align: center; }
+
+/* Hai cột: trái controls, phải canvas */
+main { display: grid; grid-template-columns: 320px 1fr; gap: 20px; padding: 16px; }
+
+/* Khung điều khiển */
+.controls {
+  background: #fff; padding: 14px; border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.08);
+}
+.controls h3 { margin: 12px 0 6px; }
+
+/* Mỗi checkbox filter là 1 dòng riêng */
+.controls > label { display: block; margin: 6px 0; }
+
+/* Khối tham số của từng filter */
+.param { display: none; margin: 6px 0 10px 16px; }
+.param label { display: inline-block; min-width: 90px; }
+
+/* Khu hiển thị 2 canvas đặt cạnh nhau trên cùng 1 hàng */
+.canvas-area {
+  display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 16px;
+}
+.canvas-area div { text-align: center; }
+
+/* Canvas co giãn theo khung, kèm hover nhẹ */
+canvas {
+  border: 1px solid #ddd; margin-top: 8px; width: 100%; height: auto;
+  background: #fff; cursor: pointer; transition: transform .2s;
+}
+canvas:hover { transform: scale(1.02); }
+
+/* Nút tải */
+button {
+  margin-top: 8px; padding: 8px 12px; width: 100%;
+  border: none; border-radius: 6px; background: #2d89ef; color: #fff; font-weight: 600; cursor: pointer;
+}
+button:hover { background: #1b5cbf; }
+
+/* Modal zoom ảnh */
+.modal { display: none; position: fixed; z-index: 1000; inset: 0; padding-top: 50px; background: rgba(0,0,0,.9); text-align: center; }
+.modal img { max-width: 90%; max-height: 90%; }
+.close { position: absolute; top: 18px; right: 34px; color: #fff; font-size: 36px; cursor: pointer; }
+
+/* Phụ */
+hr { border: 0; border-top: 1px dashed #ddd; margin: 10px 0; }
+label { font-size: 14px; }
